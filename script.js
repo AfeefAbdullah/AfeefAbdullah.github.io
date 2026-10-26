@@ -10,10 +10,22 @@ const games = [
     id: "com.acex.party.animals",
     genre: "Party Action",
     featured: true,
+    badges: ["best"],
     emoji: "🐶",
     colors: ["#4fc3ff", "#ffb347"],
     blurb: "My best work yet: a physics-based party brawler built on an active-ragdoll system, with wobbly, fully simulated animals that punch, grab, lift and throw each other. Three modes: Wrestling on the ice (throw your rival into the water), Football (1v1 to 3v3 with AI teammates) and Last Man Standing (a 6-bot free-for-all with crowbar pickups), plus a city to roam with NPCs that fight back. Built from scratch in Unity for Android.",
     tags: ["Unity", "C#", "Active Ragdoll", "Physics Combat", "AI Bots", "Android"],
+  },
+  {
+    slug: "slow-mo-throw",
+    title: "Slow Mo Throw: Knife Attack",
+    id: "com.legion.slowmo.strike",
+    genre: "Action",
+    badges: ["latest"],
+    emoji: "🗡️",
+    colors: ["#3b6cff", "#ffd400"],
+    blurb: "A slow-motion knife-throwing action game: hold to slow time, swipe to draw your blade's path and release to strike enemies, slice targets and set off physics chain reactions. Built from scratch in Unity.",
+    tags: ["Unity", "C#", "Slow-Mo Mechanics", "Physics"],
   },
   {
     slug: "cat-customs-simulator",
@@ -79,7 +91,7 @@ function renderGames() {
         <div class="game__art" style="--c1:${g.colors[0]};--c2:${g.colors[1]};--img:url('assets/games/${g.slug}.png')">
           <span class="game__emoji" aria-hidden="true">${g.emoji}</span>
           <img src="assets/games/${g.slug}.png" alt="${g.title} icon" loading="lazy" onerror="this.remove()" />
-          ${g.featured ? '<span class="badges"><span class="badge">Latest</span><span class="badge badge--best">★ Best work</span></span>' : ""}
+          ${g.badges ? `<span class="badges">${g.badges.map((b) => (b === "best" ? '<span class="badge badge--best">★ Best work</span>' : '<span class="badge">Latest</span>')).join("")}</span>` : ""}
           <span class="game__play" aria-hidden="true">▶</span>
         </div>
         <div class="game__body">
@@ -124,7 +136,7 @@ const loadout = [
   {
     title: "Gameplay & Engine",
     items: [
-      { name: "Unity", logo: "unity", tint: "#e8ebf5", note: "Used in all 6 shipped games", core: true },
+      { name: "Unity", logo: "unity", tint: "#e8ebf5", note: "Used in all 7 shipped games", core: true },
       { name: "C#", text: "C#", tint: "#a179dc", note: "Gameplay systems & tools", core: true },
       { name: "Physics", glyph: "physics", tint: "#22d3ee", note: "2D & 3D physics-based mechanics" },
       { name: "Game UI / HUD", glyph: "ui", tint: "#7c5cff", note: "Menus, HUD & UX flows" },
