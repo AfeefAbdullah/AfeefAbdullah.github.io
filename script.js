@@ -3,6 +3,9 @@
 // (512x512 works best). Without it a gradient tile with the emoji is shown.
 const PLAY = "https://play.google.com/store/apps/details?id=";
 
+// Labels for the `badges` of a game; best and winner use the gold style.
+const BADGES = { best: "★ Best work", latest: "Latest", winner: "🏆 Hackathon winner" };
+
 const games = [
   {
     slug: "zoo-party",
@@ -62,9 +65,10 @@ const games = [
     title: "Ant Colony: Food Puzzle",
     id: "com.dss.ant.colony.puzzle",
     genre: "Puzzle",
+    badges: ["winner"],
     emoji: "🐜",
     colors: ["#b6f05a", "#1fa37a"],
-    blurb: "A relaxing color-sorting puzzle where worker ants carry cubes to matching holes; plan each move, manage limited slots and unlock pixel art. Built from scratch in Unity.",
+    blurb: "1st place winner at OZI AI Playathon 2026. A relaxing color-sorting puzzle where worker ants carry cubes to matching holes; plan each move, manage limited slots and unlock pixel art. Built from scratch in Unity.",
     tags: ["Unity", "C#", "Level Design"],
   },
   {
@@ -91,7 +95,7 @@ function renderGames() {
         <div class="game__art" style="--c1:${g.colors[0]};--c2:${g.colors[1]};--img:url('assets/games/${g.slug}.png')">
           <span class="game__emoji" aria-hidden="true">${g.emoji}</span>
           <img src="assets/games/${g.slug}.png" alt="${g.title} icon" loading="lazy" onerror="this.remove()" />
-          ${g.badges ? `<span class="badges">${g.badges.map((b) => (b === "best" ? '<span class="badge badge--best">★ Best work</span>' : '<span class="badge">Latest</span>')).join("")}</span>` : ""}
+          ${g.badges ? `<span class="badges">${g.badges.map((b) => `<span class="badge${b === "latest" ? "" : " badge--best"}">${BADGES[b]}</span>`).join("")}</span>` : ""}
           <span class="game__play" aria-hidden="true">▶</span>
         </div>
         <div class="game__body">
