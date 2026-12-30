@@ -1595,3 +1595,44 @@ main,
     gap: 8px;
   }
 }
+
+/* Award certificate under a timeline entry */
+.cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 100%;
+  margin-top: 16px;
+  padding: 10px 22px 10px 10px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  border-radius: 14px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.cert:hover {
+  border-color: #ffd166;
+  transform: translateY(-2px);
+}
+.cert img {
+  width: 150px;
+  max-width: 42%;
+  height: auto;
+  border-radius: 8px;
+}
+.cert span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.cert strong,
+.cert em {
+  display: block;
+}
+.cert strong {
+  color: var(--text);
+}
+.cert em {
+  color: var(--accent-2);
+  font-style: normal;
+  font-weight: 600;
+  margin-top: 6px;
+}
